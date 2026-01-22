@@ -1,0 +1,46 @@
+.card-panel {
+    perspective: 1000px;
+}
+
+.card-art-rotation, .card-art-popup {
+    /* background: linear-gradient(
+        rgba(142, 114, 114, 0.5), rgba(0, 0, 0, 0.5)
+    ); */
+    box-shadow: 8px 8px 15px rgba(0, 0, 0, 0.5);
+    padding: 5px;
+    border: slateblue;
+    border-width: 1px;
+    border-radius: -10px;
+    border-style: solid;
+}
+
+.card-art-rotation {
+    animation: transform 10s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+    transform-style: preserve-3d;
+}
+
+.card-panel .card-art-rotation {
+    opacity: 1;
+}
+
+.card-panel:hover .card-art-rotation {
+    opacity: 0;
+}
+
+.card-panel .card-art-popup {
+    transition: transform 2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: rotateX(30deg) rotateY(720deg) rotateZ(15deg);
+    opacity: 0;
+}
+
+.card-panel:hover .card-art-popup {
+    transform: rotateY(0deg) rotateZ(0deg);
+    opacity: 1;
+}
+
+@keyframes transform {
+    0% {transform: rotateZ(15deg) rotateY(0deg);}
+    50% {transform: rotateZ(15deg) rotateY(360deg);}
+    100% {transform: rotateZ(15deg) rotateY(0deg);}
+}
+
