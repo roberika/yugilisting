@@ -1,46 +1,132 @@
-.card-panel {
+@import "tailwindcss";
+
+.card-panel, .card-art-focus, .card-art-hover {
     perspective: 1000px;
 }
 
-.card-art-rotation, .card-art-popup {
-    /* background: linear-gradient(
-        rgba(142, 114, 114, 0.5), rgba(0, 0, 0, 0.5)
-    ); */
-    box-shadow: 8px 8px 15px rgba(0, 0, 0, 0.5);
-    padding: 5px;
-    border: slateblue;
-    border-width: 1px;
-    border-radius: -10px;
-    border-style: solid;
+.card-art-rotation {
+    animation: transform-card-art 10s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+    transform-style: preserve-3d;
+    position: absolute;
+    height: 100%;
+    width: 100%;
 }
 
-.card-art-rotation {
-    animation: transform 10s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
-    transform-style: preserve-3d;
+.card-art-hover, .card-art-focus {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+}
+
+.card-art-front, 
+.card-art-back { 
+    position: absolute;
+    margin: auto;
+    left: calc(var(--spacing) * 0);
+    right: calc(var(--spacing) * 0);
+    top: 0;
+    bottom: 0;
+    max-height: 100%;
+    height: fit-content;
+    object-fit: scale-down;
+    
+    border: slateblue;
+    border-width: 1px;
+    border-radius: 1px;
+    border-style: solid;
+    padding: 5px;
+    box-shadow: 8px 8px 15px rgba(0, 0, 0, 0.5);
+    
+    backface-visibility: hidden;
+    -moz-backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.card-art-back, .card-art-focus {
+    transform: rotateY(180deg);
+}
+
+@keyframes transform-card-art {
+    0% {
+        transform: rotateZ(15deg) rotateY(0deg);
+        -moz-animation: rotateZ(15deg) rotateY(0deg);
+        -webkit-animation: rotateZ(15deg) rotateY(0deg);
+    }
+    50% {
+        transform: rotateZ(15deg) rotateY(360deg);
+        -moz-animation: rotateZ(15deg) rotateY(360deg);
+        -webkit-animation: rotateZ(15deg) rotateY(360deg);
+        /* change scale to 0 0 it's cool */
+    }
+    100% {
+        transform: rotateZ(15deg) rotateY(0deg);
+        -moz-animation: rotateZ(15deg) rotateY(0deg);
+        -webkit-animation: rotateZ(15deg) rotateY(0deg);
+    }
+}
+
+.card-art-fade-in {
+    opacity: 100%;
+    animation: fade-in-card-art 0.3s linear;
+}
+
+@keyframes fade-in-card-art {
+    0% {
+        opacity: 0%;
+        transform: rotateY(180deg);
+        -moz-animation: rotateY(180deg);
+        -webkit-animation: rotateY(180deg);
+    }
+    100% {
+        opacity: 100%;
+        transform: rotateY(360deg);
+        -moz-animation: rotateY(360deg);
+        -webkit-animation: rotateY(360deg);
+    }
+}
+
+.card-art-fade-out {
+    opacity: 0%;
+    animation: fade-out-card-art 0.3s linear;
+}
+
+@keyframes fade-out-card-art {
+    0% {
+        opacity: 100%;
+        transform: rotateY(0deg);
+        -moz-animation: rotateY(0deg);
+        -webkit-animation: rotateY(0deg);
+    }
+    100% {
+        opacity: 0%;
+        transform: rotateY(180deg);
+        -moz-animation: rotateY(180deg);
+        -webkit-animation: rotateY(180deg);
+    }
 }
 
 .card-panel .card-art-rotation {
+    transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     opacity: 1;
+    scale: 1 1;
 }
 
 .card-panel:hover .card-art-rotation {
     opacity: 0;
+    scale: 0 0;
 }
 
-.card-panel .card-art-popup {
-    transition: transform 2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+.card-panel .card-art-hover,
+.card-panel .card-art-focus {
+    transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     transform: rotateX(30deg) rotateY(720deg) rotateZ(15deg);
     opacity: 0;
+    scale: 0 0;
 }
 
-.card-panel:hover .card-art-popup {
+.card-panel:hover .card-art-hover,
+.card-panel:hover .card-art-focus {
     transform: rotateY(0deg) rotateZ(0deg);
     opacity: 1;
+    scale: 1 1;
 }
-
-@keyframes transform {
-    0% {transform: rotateZ(15deg) rotateY(0deg);}
-    50% {transform: rotateZ(15deg) rotateY(360deg);}
-    100% {transform: rotateZ(15deg) rotateY(0deg);}
-}
-
