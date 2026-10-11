@@ -5,7 +5,8 @@
 }
 
 .card-art-rotation {
-    animation: transform-card-art 10s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+    /* animation: transform-card-art 10s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite; */
+    animation: transform-card-art 10s cubic-bezier(.17,.85,.31,1.29) infinite;
     transform-style: preserve-3d;
     position: absolute;
     height: 100%;
@@ -52,12 +53,21 @@
         -moz-animation: rotateZ(15deg) rotateY(0deg);
         -webkit-animation: rotateZ(15deg) rotateY(0deg);
     }
+    /* 25% {
+        transform: rotateZ(-5deg) rotateY(180deg);
+        -moz-animation: rotateZ(-5deg) rotateY(180deg);
+        -webkit-animation: rotateZ(-5deg) rotateY(180deg);
+    } */
     50% {
-        transform: rotateZ(15deg) rotateY(360deg);
-        -moz-animation: rotateZ(15deg) rotateY(360deg);
-        -webkit-animation: rotateZ(15deg) rotateY(360deg);
-        /* change scale to 0 0 it's cool */
+        transform: rotateZ(5deg) rotateY(360deg);
+        -moz-animation: rotateZ(5deg) rotateY(360deg);
+        -webkit-animation: rotateZ(5deg) rotateY(360deg);
     }
+    /* 75% {
+        transform: rotateZ(-5deg) rotateY(180deg);
+        -moz-animation: rotateZ(-5deg) rotateY(180deg);
+        -webkit-animation: rotateZ(-5deg) rotateY(180deg);
+    } */
     100% {
         transform: rotateZ(15deg) rotateY(0deg);
         -moz-animation: rotateZ(15deg) rotateY(0deg);
